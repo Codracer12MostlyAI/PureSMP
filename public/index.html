@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pure SMP</title>
+<meta name="description" content="Pure SMP is a Minecraft survival multiplayer server. Chat with players, check the leaderboard and get help from staff.">
+<meta name="theme-color" content="#0e1320">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 5 8" shape-rendering="crispEdges">
+    <rect x="1" y="0" width="1" height="8" fill="#fff" fill-opacity=".55"/>
+    <rect x="2" y="1" width="1" height="2" fill="#fff" fill-opacity=".55"/>
+    <rect x="2" y="6" width="1" height="1" fill="#fff" fill-opacity=".55"/>
+    <rect x="2" y="2" width="2" height="1" fill="#fff"/>
+    <rect x="0" y="3" width="5" height="3" fill="#fff"/>
+    <rect x="3" y="6" width="1" height="1" fill="#fff"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h8V6.5M6.75 13V9.5h2.5V13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.75" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m10.4 5.6-1.3 3.5-3.5 1.3 1.3-3.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-people" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.25" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 13c.4-2.2 2-3.5 4-3.5s3.6 1.3 4 3.5M10.5 3.6a2.2 2.2 0 0 1 0 4M11.75 9.7c1.2.4 2 1.6 2.25 3.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 16 16"><path d="M6 2.5 5 13.5M11 2.5l-1 11M2.75 6h11M2.25 10h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 16 16"><path d="M2.5 6.5v3h2l5 3v-9l-5 3zM12 6a2.8 2.8 0 0 1 0 4M5 9.5l.8 3.5h1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.25A.75.75 0 0 0 9.75 2.5h-6.5a.75.75 0 0 0-.75.75v6.5c0 .41.34.75.75.75h.25" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 16 16"><path d="M2.5 8 13.5 2.5 11 13.5 7.5 9zM7.5 9l6-6.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/" aria-label="Pure SMP home">
+      <span class="brand-mark"><svg><use href="#mark"/></svg></span>
+      <span>Pure SMP</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#/" data-goto="world" data-route="home">The world</a>
+      <a href="#/" data-goto="join" data-route="home">How to join</a>
+      <a href="#/chat" data-route="chat">Chat</a>
+      <a href="#/leaderboard" data-route="leaderboard">Leaderboard</a>
+      <a href="#/tickets" data-route="tickets">Tickets</a>
+    </nav>
+    <div class="top-actions">
+      <button class="account" id="account-btn" type="button">Sign in</button>
+      <a class="btn primary sm hide-sm" href="#/" data-goto="join">Join the server <svg class="ico"><use href="#i-arrow"/></svg></a>
+      <button class="icon-btn show-sm" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HOME ============ -->
+  <div data-view="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <img class="wordmark" src="/pure-smp-logo.png" alt="Pure SMP" width="1024" height="470">
+          <h1>A world worth <span class="accent">building in.</span></h1>
+          <p class="lede">Find your corner of the overworld. Build a home, explore with friends, and see what you can make together on Pure SMP.</p>
+          <div class="row">
+            <a class="btn primary" href="#/" data-goto="join">Join the server <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="btn ghost" href="#/" data-goto="world">Explore the world</a>
+          </div>
+        </div>
+        <figure class="scene">
+          <canvas id="island" aria-label="A floating island with a small house, trees and a waterfall"></canvas>
+          <figcaption class="chip"><span class="sq"></span>01 / The overworld</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band alt" id="world">
+      <div class="wrap">
+        <p class="eyebrow">01 / The world</p>
+        <h2>Make the world your own.</h2>
+        <p class="sub">Start with a few blocks. What happens next is up to you.</p>
+        <div class="cards">
+          <article class="card">
+            <span class="card-ico"><svg class="ico"><use href="#i-home"/></svg></span>
+            <h3>Build a home</h3>
+            <p>From a first-night shelter to a town skyline, make a place that feels like yours.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico"><svg class="ico"><use href="#i-compass"/></svg></span>
+            <h3>Explore the map</h3>
+            <p>Follow a river, cross a mountain, or take the long way home. There's always another direction to go.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico"><svg class="ico"><use href="#i-people"/></svg></span>
+            <h3>Play together</h3>
+            <p>Team up on a build, bring a friend on your next expedition, or share what you've made.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="join">
+      <div class="wrap">
+        <p class="eyebrow">02 / Get started</p>
+        <h2>How to join Pure SMP.</h2>
+        <p class="sub">Get Minecraft ready, then use the connection details below.</p>
+        <div class="join-grid">
+          <ol class="steps">
+            <li><span class="step-n">01</span><div><h3>Open Minecraft/Eaglercraft</h3><p>Check the supported edition and version before joining.</p></div></li>
+            <li><span class="step-n">02</span><div><h3>Add Pure SMP</h3><p>Open Multiplayer and enter the server address.</p></div></li>
+            <li><span class="step-n">03</span><div><h3>Join the world</h3><p>Connect, find a spot, and start gathering your first blocks.</p></div></li>
+          </ol>
+          <aside class="connect">
+            <div class="connect-head">
+              <h3>Server connection</h3>
+              <span class="status-pill" id="status-pill">Launching soon</span>
+            </div>
+            <div class="address">
+              <span class="label">Java edition</span>
+              <div class="address-row">
+                <code id="server-address">Address to be added</code>
+                <button class="icon-btn" type="button" data-copy="serverAddress" aria-label="Copy Java address" hidden><svg class="ico"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <div class="address" id="eagler-box" hidden>
+              <span class="label">Eaglercraft</span>
+              <div class="address-row">
+                <code id="eagler-address"></code>
+                <button class="icon-btn" type="button" data-copy="eaglerAddress" aria-label="Copy Eaglercraft address"><svg class="ico"><use href="#i-copy"/></svg></button>
+              </div>
+            </div>
+            <div class="kv"><span>Edition and version</span><strong id="server-version">To be confirmed</strong></div>
+          </aside>
+        </div>
+
+        <div class="cta">
+          <div>
+            <p class="eyebrow">03 / Community</p>
+            <h2>Better with friends.</h2>
+            <p>Find someone to build with, share what you've made, or just say hello.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn dark" href="#/chat">Open the chat <svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a class="cta-link" href="#/leaderboard">See the leaderboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ CHAT ============ -->
+  <div data-view="chat" class="chat" hidden>
+    <aside class="chat-side">
+      <div class="chat-server">
+        <img src="/pure-smp-logo.png" alt="Pure SMP" width="1024" height="470">
+      </div>
+      <p class="side-label">Text channels</p>
+      <ul class="channel-list" id="channel-list"></ul>
+      <div class="me-panel" id="me-panel"></div>
+    </aside>
+    <section class="chat-main">
+      <header class="chat-head">
+        <svg class="ico"><use href="#i-hash"/></svg>
+        <h1 id="channel-name">general</h1>
+        <p id="channel-topic"></p>
+        <span class="online-pill" id="online-count">0 online</span>
+      </header>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="typing" id="typing"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <input id="composer-input" maxlength="1000" placeholder="Message #general" aria-label="Message">
+        <button class="icon-btn" type="submit" aria-label="Send"><svg class="ico"><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+    <aside class="members" id="members"></aside>
+  </div>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <div data-view="leaderboard" hidden>
+    <section class="band page">
+      <div class="wrap">
+        <p class="eyebrow">Season stats</p>
+        <h1 class="page-title">Leaderboard</h1>
+        <p class="sub">Playtime, kills and KDR from the Pure SMP server. Stats update every few minutes.</p>
+        <div class="gate prelaunch" id="lb-prelaunch" hidden>
+          <span class="ico-lg"><svg class="ico"><use href="#i-compass"/></svg></span>
+          <strong>The leaderboard starts when the server launches.</strong>
+          <p>Once Pure SMP is online, everyone who plays shows up here and their hours count up on their own.</p>
+          <a class="btn ghost sm" href="#/chat">Watch #announcements for the launch</a>
+        </div>
+        <div class="live-strip" id="live-strip" hidden></div>
+        <div class="tabs" role="tablist" id="stat-tabs"></div>
+        <div class="podium" id="podium"></div>
+        <p class="sub kdr-note" id="kdr-note" hidden>KDR is player kills divided by deaths. You need 3 kills to get ranked.</p>
+        <div class="table-wrap">
+          <table class="board">
+            <thead><tr><th class="rank">#</th><th>Player</th><th class="num" id="stat-head">Playtime</th><th class="num hide-sm" id="kd-head" hidden>Kills / Deaths</th><th class="num hide-sm">Last seen</th><th class="staff-col" hidden></th></tr></thead>
+            <tbody id="board-body"></tbody>
+          </table>
+        </div>
+        <form class="staff-panel" id="lb-form" hidden autocomplete="off">
+          <h3>Add or update a player</h3>
+          <p class="sub">Saving a name that already exists updates that player.</p>
+          <div class="fields">
+            <label>Player<input id="lb-player" name="player" required pattern="[A-Za-z0-9_]{3,16}" placeholder="Steve"></label>
+            <label>Playtime (h)<input id="lb-playtime" name="playtime" type="number" min="0" step="0.1" inputmode="decimal"></label>
+            <label>Player kills<input id="lb-kills" name="kills" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Deaths<input id="lb-deaths" name="deaths" type="number" min="0" step="1" inputmode="numeric"></label>
+            <label>Mob kills<input id="lb-mobs" name="mobs" type="number" min="0" step="1" inputmode="numeric"></label>
+          </div>
+          <button class="btn primary" type="submit">Save player</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ ADMIN ============ -->
+  <div data-view="admin" hidden>
+    <section class="band page">
+      <div class="wrap">
+        <p class="eyebrow">Pure SMP Team</p>
+        <h1 class="page-title">Admin panel</h1>
+
+        <form class="gate admin-login" id="admin-login" hidden autocomplete="on">
+          <p id="admin-login-note">Enter the admin password to edit the site.</p>
+          <input type="text" name="username" value="Pure SMP admin" autocomplete="username" hidden>
+          <label>Admin password<input id="admin-pass" type="password" autocomplete="current-password" required></label>
+          <p class="form-error" id="admin-error" role="alert"></p>
+          <button class="btn primary" type="submit">Open admin panel</button>
+        </form>
+
+        <div class="admin" id="admin-app" hidden>
+          <div class="admin-bar">
+            <div class="stats" id="admin-counts"></div>
+            <button class="btn ghost sm" type="button" id="admin-logout">Lock admin panel</button>
+          </div>
+
+          <div class="admin-grid">
+            <form class="panel" id="admin-server" autocomplete="off">
+              <h2>Server info</h2>
+              <p class="sub">Shown in "How to join". Adding the Java IP turns on the live status and the leaderboard.</p>
+              <label>Java server IP<input id="set-address" placeholder="play.puresmp.net or 123.45.67.89:25565"></label>
+              <label>Eaglercraft address<input id="set-eagler" placeholder="wss://play.puresmp.net"></label>
+              <label>Edition and version<input id="set-version" maxlength="80" placeholder="Java 1.21 · Eaglercraft 1.8"></label>
+              <div class="server-check" id="admin-status"></div>
+              <div class="row">
+                <button class="btn primary" type="submit">Save server info</button>
+                <button class="btn ghost" type="button" id="admin-refresh">Check server now</button>
+              </div>
+            </form>
+
+            <form class="panel" id="admin-announce" autocomplete="off">
+              <h2>Announcements</h2>
+              <p class="sub">Posts to #announcements as the Pure SMP Team. Everyone in the chat sees it right away.</p>
+              <label>New announcement<textarea id="announce-text" maxlength="2000" placeholder="Pure SMP opens Saturday at 4 PM. See you at spawn!"></textarea></label>
+              <button class="btn primary" type="submit">Post announcement</button>
+              <ul class="announce-list" id="announce-list"></ul>
+            </form>
+
+            <form class="panel" id="admin-staff" autocomplete="off">
+              <h2>Staff</h2>
+              <p class="sub">Staff can post in #announcements from the chat, delete messages, answer every ticket and edit the leaderboard. They sign in with their own site account.</p>
+              <div class="inline-add">
+                <input id="staff-name" placeholder="In-game name" pattern="[A-Za-z0-9_]{3,16}" maxlength="16" aria-label="Staff username">
+                <button class="btn primary" type="submit">Add</button>
+              </div>
+              <ul class="staff-list" id="staff-list"></ul>
+            </form>
+
+            <div class="panel">
+              <h2>Leaderboard</h2>
+              <p class="sub">Clear every stat, for example to wipe test data before launch day. This cannot be undone.</p>
+              <button class="btn danger" type="button" id="lb-reset">Reset leaderboard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ TICKETS ============ -->
+  <div data-view="tickets" hidden>
+    <section class="band page">
+      <div class="wrap">
+        <p class="eyebrow">Support</p>
+        <h1 class="page-title">Tickets</h1>
+        <p class="sub" id="tickets-sub">Report a bug, a player or a problem with your build. Only you and staff can read your tickets.</p>
+        <div id="tickets-gate" class="gate" hidden>
+          <p>Sign in with your in-game name (Java or Eaglercraft) to open a ticket or check on one.</p>
+          <button class="btn primary" type="button" data-auth="login">Sign in</button>
+        </div>
+        <div class="tickets" id="tickets-app" hidden>
+          <aside class="ticket-side">
+            <div class="ticket-side-head">
+              <div class="seg" id="ticket-filter" role="tablist">
+                <button type="button" data-filter="open" class="on">Open</button>
+                <button type="button" data-filter="closed">Closed</button>
+                <button type="button" data-filter="all">All</button>
+              </div>
+              <button class="btn primary sm" id="new-ticket" type="button">New ticket</button>
+            </div>
+            <ul class="ticket-list" id="ticket-list"></ul>
+          </aside>
+          <section class="ticket-pane" id="ticket-pane"></section>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark"><svg><use href="#mark"/></svg></span>
+      <span><span>Pure SMP</span><small>Minecraft survival multiplayer</small></span>
+    </a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#/" data-goto="world">The world</a>
+      <a href="#/" data-goto="join">How to join</a>
+      <a href="#/chat">Community</a>
+      <a href="#/tickets">Support</a>
+      <a href="#/admin">Admin</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="auth" class="auth">
+  <form method="dialog" id="auth-form" autocomplete="on">
+    <img class="auth-logo" src="/pure-smp-logo.png" alt="Pure SMP" width="1024" height="470">
+    <div class="seg" role="tablist">
+      <button type="button" data-mode="login" class="on">Sign in</button>
+      <button type="button" data-mode="register">Create account</button>
+    </div>
+    <label>In-game name (Java or Eaglercraft)
+      <input id="auth-name" name="username" autocomplete="username" required pattern="[A-Za-z0-9_]{3,16}" maxlength="16" placeholder="Steve">
+    </label>
+    <label>Password
+      <input id="auth-pass" name="password" type="password" autocomplete="current-password" required minlength="8">
+    </label>
+    <p class="form-error" id="auth-error" role="alert"></p>
+    <div class="row end">
+      <button class="btn ghost" type="button" id="auth-cancel">Cancel</button>
+      <button class="btn primary" type="submit" id="auth-submit">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/island.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
